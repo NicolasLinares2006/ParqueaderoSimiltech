@@ -1,0 +1,10 @@
+# Frontend
+frontend/parqueadero-app/node_modules/
+frontend/parqueadero-app/.angular/
+frontend/parqueadero-app/dist/
+
+# Backend
+**/bin/
+**/obj/
+**/publish/
+.vs/

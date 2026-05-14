@@ -1,0 +1,124 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="card shadow-sm border-0">
+        <div
+          class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom"
+        >
+          <h5 class="card-title mb-0">Vehículos en el Parqueadero</h5>
+          <span class="badge bg-success"
+            >Activos: {{ parqueaderoService.listParqueadero().length }}</span
+          >
+        </div>
+
+        <div class="card-body bg-light border-bottom">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0">
+              <i class="bi bi-search"></i>
+            </span>
+            <input
+              type="text"
+              class="form-control border-start-0"
+              placeholder="Buscar por placa..."
+              [(ngModel)]="terminoBusqueda"
+              (input)="filtrarVehiculos()"
+            />
+            @if (terminoBusqueda) {
+              <button class="btn btn-outline-secondary" type="button" (click)="limpiarBusqueda()">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead class="bg-light">
+                <tr>
+                  <th class="ps-4">Placa</th>
+                  <th>Tipo</th>
+                  <th>Fecha de Ingreso</th>
+                  <th class="text-end pe-4">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of vehiculosPaginados; track item.id) {
+                  <tr class="align-middle">
+                    <td class="ps-4">
+                      <span class="fw-bold h6 mb-0">{{ item.placa }}</span>
+                    </td>
+                    <td>
+                      <span class="badge rounded-pill bg-light text-dark border">
+                        <i class="bi bi-bicycle me-1 text-info"></i> {{ item.tipoVehiculo }}
+                      </span>
+                    </td>
+                    <td class="text-muted small">{{ item.fechaIngreso }}</td>
+                    <td class="text-end pe-4">
+                      <button
+                        class="btn btn-outline-danger btn-sm rounded-pill px-3"
+                        (click)="registrarSalida(item.placa)"
+                      >
+                        <i class="bi bi-box-arrow-right me-1"></i> Marcar Salida
+                      </button>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="4" class="text-center py-5 text-muted">
+                      <i class="bi bi-inbox fs-1 d-block mb-3"></i>
+                      No se encontraron vehículos
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        @if (vehiculosFiltrados.length > 0) {
+          <div class="card-footer bg-white py-3">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div class="text-muted small">
+                Mostrando {{ (paginaActual - 1) * itemsPorPagina + 1 }} a
+                {{ (paginaActual - 1) * itemsPorPagina + vehiculosPaginados.length }}
+                de {{ vehiculosFiltrados.length }} vehículos
+              </div>
+              <div class="btn-group btn-group-sm">
+                <button
+                  class="btn btn-outline-secondary"
+                  (click)="cambiarPagina(paginaActual - 1)"
+                  [disabled]="paginaActual === 1"
+                >
+                  <i class="bi bi-chevron-left"></i> Anterior
+                </button>
+
+                @for (pagina of obtenerPaginas(); track pagina) {
+                  <button
+                    class="btn"
+                    [class.btn-primary]="pagina === paginaActual"
+                    [class.btn-outline-secondary]="pagina !== paginaActual"
+                    (click)="cambiarPagina(pagina)"
+                  >
+                    {{ pagina }}
+                  </button>
+                }
+
+                <button
+                  class="btn btn-outline-secondary"
+                  (click)="cambiarPagina(paginaActual + 1)"
+                  [disabled]="paginaActual === totalPaginas"
+                >
+                  Siguiente <i class="bi bi-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+    <div class="col-md-5 mt-5">
+      <app-vehiculo-registro></app-vehiculo-registro>
+    </div>
+  </div>
+</div>

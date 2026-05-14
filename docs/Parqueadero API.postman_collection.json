@@ -1,0 +1,311 @@
+{
+	"info": {
+		"_postman_id": "8edcce7b-207e-4764-95ef-0ba19b207020",
+		"name": "Parqueadero API",
+		"description": "API para gestión de parqueadero - Ingreso y salida de vehículos",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Vehículos",
+			"item": [
+				{
+					"name": "Registrar Ingreso",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"placa\": \"ABC123\",\n  \"tipoVehiculo\": \"Carro\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/parqueadero/ingreso",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"parqueadero",
+								"ingreso"
+							]
+						},
+						"description": "Registra el ingreso de un vehículo al parqueadero"
+					},
+					"response": []
+				},
+				{
+					"name": "Registrar Salida",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"placa\": \"ABC123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/parqueadero/salida",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"parqueadero",
+								"salida"
+							]
+						},
+						"description": "Registra la salida de un vehículo y calcula el valor a pagar"
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Vehículos Activos",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/parqueadero/activos",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"parqueadero",
+								"activos"
+							]
+						},
+						"description": "Obtiene la lista de todos los vehículos actualmente en el parqueadero"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Pruebas con diferentes placas",
+			"item": [
+				{
+					"name": "Ingreso - Carro Particular (ABC123)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"placa\": \"ABC123\",\n  \"tipoVehiculo\": \"Carro\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/parqueadero/ingreso",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"parqueadero",
+								"ingreso"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ingreso - Carro Diplomático (CC1234)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"placa\": \"CC1234\",\n  \"tipoVehiculo\": \"Carro\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/parqueadero/ingreso",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"parqueadero",
+								"ingreso"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ingreso - Moto (MNO45A)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"placa\": \"MNO45A\",\n  \"tipoVehiculo\": \"Moto\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/parqueadero/ingreso",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"parqueadero",
+								"ingreso"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Salida - Vehículo",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"placa\": \"ABC123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/parqueadero/salida",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"parqueadero",
+								"salida"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Casos de Error",
+			"item": [
+				{
+					"name": "Error - Placa ya activa",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"placa\": \"ABC123\",\n  \"tipoVehiculo\": \"Carro\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/parqueadero/ingreso",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"parqueadero",
+								"ingreso"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Error - Placa no encontrada (salida)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"placa\": \"XYZ999\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/parqueadero/salida",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"parqueadero",
+								"salida"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "https://localhost:7107",
+			"type": "string"
+		}
+	]
+}

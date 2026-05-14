@@ -1,0 +1,8 @@
+@import 'ngx-toastr/toastr';
+
+body {
+    background-image: url('/assets/fondo-parqueadero.jpg') !important;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
