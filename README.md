@@ -45,8 +45,10 @@ Nota: Ejecutar paso a paso en su herramienta de gestionar bases de datos
 ### 3. Configurar Backend
 
 ```bash
-cd backend/Parqueadero.API
+cd backend/Parqueadero
 dotnet restore
+
+cd Parqueadero
 dotnet run
 ```
 
@@ -66,8 +68,9 @@ Editar el archivo `appsettings.json` con los datos de conexión y correo:
   }
 }
 ```
+Nota: Esta en la salida despúes de ejecutar dotnet run
 
->  Backend disponible en: `https://localhost:7575`
+>  Backend disponible en: `https://localhost:7575/swagger/index.html`
 
 ---
 
@@ -77,6 +80,15 @@ Editar el archivo `appsettings.json` con los datos de conexión y correo:
 cd frontend/parqueadero-app
 npm install
 ng serve
+```
+
+Editar el archivo `environment.ts` con los datos del api:
+
+```
+  export const environment = {
+      apiUrl: 'https://localhost:7107/api'
+  };
+
 ```
 
 > Frontend disponible en: `http://localhost:4200`
